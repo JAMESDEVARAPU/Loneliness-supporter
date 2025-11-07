@@ -3,7 +3,7 @@ import re
 class LonelinessDetector:
     def __init__(self):
         self.is_trained = True
-        print("✅ Simple Loneliness Detector initialized!")
+        print("Simple Loneliness Detector initialized!")
         
     def train(self):
         """No training needed for rule-based system"""
@@ -78,7 +78,7 @@ if __name__ == "__main__":
     detector = LonelinessDetector()
     
     print("\n" + "="*50)
-    print("📝 Testing Loneliness Detector")
+    print("Testing Loneliness Detector")
     print("="*50)
     
     test_texts = [

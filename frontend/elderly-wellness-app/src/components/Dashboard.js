@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import VoiceInput from './VoiceInput';
 import StatsDashboard from './StatsDashboard';
+import UserReport from './UserReport';
+import MedicalReport from './MedicalReport';
 import { translations, getTranslation } from '../utils/translations';
 import './Dashboard.css';
 
-function Dashboard() {
+function Dashboard({ user }) {
   const [text, setText] = useState('');
   const [language, setLanguage] = useState('english');
   const [result, setResult] = useState(null);
@@ -13,6 +15,8 @@ function Dashboard() {
   const [selectedEmotions, setSelectedEmotions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [showStats, setShowStats] = useState(false);
+  const [showReport, setShowReport] = useState(false);
+  const [showMedicalReport, setShowMedicalReport] = useState(false);
 
   // Get translation helper
   const t = (key) => getTranslation(language, key);
@@ -47,7 +51,7 @@ function Dashboard() {
     
     try {
       const response = await axios.post('http://localhost:8000/analyze/text', {
-        user_id: 'user123',
+        user_id: user?.user_id || 'guest',
         text: text,
         language: language
       }, {
@@ -87,7 +91,7 @@ function Dashboard() {
     try {
       const today = new Date().toISOString().split('T')[0];
       await axios.post('http://localhost:8000/mood/submit', {
-        user_id: 'user123',
+        user_id: user?.user_id || 'guest',
         mood_score: parseInt(mood),
         emotions: selectedEmotions,
         date: today
@@ -304,10 +308,28 @@ function Dashboard() {
         >
           {showStats ? '📉 Hide Statistics' : '📊 View Statistics'}
         </button>
+        <button 
+          className="nav-btn"
+          onClick={() => setShowReport(!showReport)}
+        >
+          {showReport ? '📋 Hide Report' : '📊 User Report'}
+        </button>
+        <button 
+          className="nav-btn"
+          onClick={() => setShowMedicalReport(!showMedicalReport)}
+        >
+          {showMedicalReport ? '🏥 Hide Medical Report' : '🏥 Medical Report'}
+        </button>
       </div>
       
       {/* Statistics Dashboard */}
       {showStats && <StatsDashboard />}
+      
+      {/* User Report */}
+      {showReport && <UserReport />}
+      
+      {/* Medical Report */}
+      {showMedicalReport && <MedicalReport />}
     </div>
   );
 }
